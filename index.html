@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alerta del Sistema</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #ff2a2a;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+            padding: 20px;
+            animation: parpadeoFondo 1.5s infinite;
+        }
+        @keyframes parpadeoFondo {
+            0%, 100% { background-color: #0a0a0a; }
+            50% { background-color: #240000; }
+        }
+        .contenedor {
+            border: 2px solid #ff2a2a;
+            padding: 30px;
+            max-width: 600px;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            box-shadow: 0 0 25px rgba(255, 42, 42, 0.6);
+        }
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #e0e0e0;
+        }
+        .barra-progreso {
+            width: 100%;
+            height: 25px;
+            border: 1px solid #ff2a2a;
+            margin-bottom: 15px;
+            background-color: #1a1a1a;
+        }
+        .relleno {
+            height: 100%;
+            width: 0%;
+            background-color: #ff2a2a;
+            transition: width 0.2s;
+        }
+        .registro {
+            font-size: 0.9rem;
+            color: #00ff41;
+            height: 20px;
+            margin-bottom: 25px;
+        }
+        button {
+            background-color: #ff2a2a;
+            color: #000;
+            border: none;
+            padding: 12px 24px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+        button:hover {
+            background-color: #ff5555;
+        }
+        .mensaje-broma {
+            display: none;
+            color: #00ff41;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contenedor" id="pantalla-alerta">
+        <h1>⚠️ Brecha Detectada ⚠️</h1>
+        <p>Se ha iniciado la transferencia de archivos del sistema hacia un servidor remoto.</p>
+        
+        <div class="barra-progreso">
+            <div class="relleno" id="barra"></div>
+        </div>
+        
+        <div class="registro" id="texto-estado">Iniciando secuencia...</div>
+        
+        <button onclick="revelarBroma()">Cancelar Operación</button>
+    </div>
+
+    <div class="contenedor mensaje-broma" id="pantalla-broma">
+        <h1>😄 ¡Es una broma! 😄</h1>
+        <p>Tu dispositivo está completamente a salvo. No se ha modificado ni enviado ningún archivo.</p>
+    </div>
+
+    <script>
+        let progreso = 0;
+        const barra = document.getElementById('barra');
+        const textoEstado = document.getElementById('texto-estado');
+        
+        const mensajes = [
+            "Accediendo a directorio local...",
+            "Comprimiendo historial de navegación...",
+            "Empaquetando fotografías...",
+            "Conectando con nodo externo...",
+            "Subiendo datos (98%)..."
+        ];
+
+        const intervalo = setInterval(() => {
+            if (progreso < 99) {
+                progreso += Math.floor(Math.random() * 5) + 1;
+                if (progreso > 99) progreso = 99;
+                barra.style.width = progreso + '%';
+                
+                const indice = Math.min(Math.floor(progreso / 20), mensajes.length - 1);
+                textoEstado.textContent = `${mensajes[indice]} (${progreso}%)`;
+            }
+        }, 400);
+
+        function revelarBroma() {
+            clearInterval(intervalo);
+            document.getElementById('pantalla-alerta').style.display = 'none';
+            document.getElementById('pantalla-broma').style.display = 'block';
+            document.body.style.animation = 'none';
+            document.body.style.backgroundColor = '#0a190a';
+        }
+    </script>
+</body>
+</html>
