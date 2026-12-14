@@ -80,10 +80,6 @@
         button:hover {
             background-color: #ff5555;
         }
-        .mensaje-broma {
-            display: none;
-            color: #00ff41;
-        }
     </style>
 </head>
 <body>
@@ -98,12 +94,7 @@
         
         <div class="registro" id="texto-estado">Iniciando secuencia...</div>
         
-        <button onclick="revelarBroma()">Cancelar Operación</button>
-    </div>
-
-    <div class="contenedor mensaje-broma" id="pantalla-broma">
-        <h1>😄 ¡Es una broma! 😄</h1>
-        <p>Tu dispositivo está completamente a salvo. No se ha modificado ni enviado ningún archivo.</p>
+        <button onclick="detenerOperacion()">Cancelar Operación</button>
     </div>
 
     <script>
@@ -130,12 +121,9 @@
             }
         }, 400);
 
-        function revelarBroma() {
+        function detenerOperacion() {
             clearInterval(intervalo);
-            document.getElementById('pantalla-alerta').style.display = 'none';
-            document.getElementById('pantalla-broma').style.display = 'block';
-            document.body.style.animation = 'none';
-            document.body.style.backgroundColor = '#0a190a';
+            textoEstado.textContent = "Operación pausada por el usuario.";
         }
     </script>
 </body>
