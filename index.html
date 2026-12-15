@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Nos hemos mudado! | Nuevo Portal de Soporte</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  
+  <style>
+    :root {
+      --bg-dark: #090d16;
+      --card-bg: rgba(255, 255, 255, 0.04);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --primary: #6366f1;
+      --secondary: #ec4899;
+      --accent: #38bdf8;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Luces de fondo ambientales */
+    .glow {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      filter: blur(110px);
+      opacity: 0.45;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+
+    .glow-1 {
+      background: var(--primary);
+      top: -120px;
+      left: -100px;
+    }
+
+    .glow-2 {
+      background: var(--secondary);
+      bottom: -120px;
+      right: -100px;
+      animation-delay: -4s;
+    }
+
+    @keyframes float {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.1); }
+    }
+
+    /* Tarjeta principal estilo Glassmorphism */
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 28px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      animation: slideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .icon-box {
+      font-size: 3.5rem;
+      margin-bottom: 16px;
+      display: inline-block;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 30%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      line-height: 1.6;
+    }
+
+    .en-label {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    /* Botón principal con brillo */
+    .btn-migrate {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 28px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border-radius: 16px;
+      box-shadow: 0 10px 25px -5px rgba(236, 72, 153, 0.45);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-migrate:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px -5px rgba(236, 72, 153, 0.65);
+    }
+
+    .btn-migrate:active {
+      transform: translateY(0);
+    }
+
+    .btn-migrate svg {
+      transition: transform 0.3s ease;
+    }
+
+    .btn-migrate:hover svg {
+      transform: translateX(5px);
+    }
+
+    .url-hint {
+      margin-top: 18px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 36px 24px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+
+  <main class="card">
+    <div class="badge">✨ Nueva Plataforma</div>
+    
+    <div class="icon-box">🎉</div>
+    
+    <h1>¡Seguimos mejorando para ti!</h1>
+    
+    <p class="subtitle">
+      Hemos migrado a una nueva app para soporte al cliente.
+    </p>
+    
+    <span class="en-label">En:</span>
+
+    <a href="https://tecno-rex.ct.ws" class="btn-migrate">
+      <span>Ir a Tecno-Rex</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+        <polyline points="12 5 19 12 12 19"></polyline>
+      </svg>
+    </a>
+
+    <p class="url-hint">tecno-rex.ct.ws</p>
+  </main>
+
+  <!-- Librería ligera para el efecto de celebración (Confeti) -->
+  <script src="https://jsdelivr.net"></script>
+  <script>
+    window.addEventListener('load', () => {
+      // Disparo inicial de confeti desde ambos lados
+      confetti({
+        particleCount: 70,
+        angle: 60,
+        spread: 60,
+        origin: { x: 0, y: 0.7 },
+        colors: ['#6366f1', '#ec4899', '#38bdf8', '#fbbf24']
+      });
+      confetti({
+        particleCount: 70,
+        angle: 120,
+        spread: 60,
+        origin: { x: 1, y: 0.7 },
+        colors: ['#6366f1', '#ec4899', '#38bdf8', '#fbbf24']
+      });
+    });
+  </script>
+</body>
+</html>
